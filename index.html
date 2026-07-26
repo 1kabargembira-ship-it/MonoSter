@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonoSter - Leapster Emulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="device">
+            <!-- Screen -->
+            <div class="screen-frame">
+                <canvas id="gameScreen" width="320" height="224"></canvas>
+            </div>
+
+            <!-- D-Pad and Buttons -->
+            <div class="controls-section">
+                <!-- Left Side - D-Pad -->
+                <div class="dpad-container">
+                    <div class="dpad-background">
+                        <button class="dpad-btn dpad-up" id="dpadUp" data-key="ArrowUp"></button>
+                        <button class="dpad-btn dpad-left" id="dpadLeft" data-key="ArrowLeft"></button>
+                        <button class="dpad-btn dpad-right" id="dpadRight" data-key="ArrowRight"></button>
+                        <button class="dpad-btn dpad-down" id="dpadDown" data-key="ArrowDown"></button>
+                        <div class="dpad-center"></div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-green" id="btnA" data-key="KeyZ">A</button>
+                    <button class="btn btn-red" id="btnB" data-key="KeyX">B</button>
+                </div>
+            </div>
+
+            <!-- Start/Pause Button -->
+            <div class="menu-buttons">
+                <button class="btn btn-start" id="btnStart" data-key="Enter">START</button>
+            </div>
+        </div>
+
+        <!-- Game Selection and Info -->
+        <div class="sidebar">
+            <div class="info-panel">
+                <h2>MonoSter Emulator</h2>
+                <div class="status-display">
+                    <p>Status: <span id="status">Ready</span></p>
+                    <p>FPS: <span id="fps">60</span></p>
+                </div>
+
+                <div class="keyboard-layout">
+                    <h3>Keyboard Controls</h3>
+                    <ul>
+                        <li>Arrow Keys - D-Pad</li>
+                        <li>Z - A Button</li>
+                        <li>X - B Button</li>
+                        <li>Enter - Start</li>
+                    </ul>
+                </div>
+
+                <div class="game-loader">
+                    <h3>Load Game</h3>
+                    <input type="file" id="romInput" accept=".bin,.gbc,.gb,.zip" />
+                    <button id="loadRomBtn">Load ROM</button>
+                    <p id="romStatus" class="rom-status"></p>
+                </div>
+
+                <div class="game-demos">
+                    <h3>Demo Games</h3>
+                    <button class="demo-btn" id="demoFlappyBird">Flappy Bird</button>
+                    <button class="demo-btn" id="demoBrickBreaker">Brick Breaker</button>
+                    <button class="demo-btn" id="demoSnake">Snake Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="emulator.js"></script>
+    <script src="games/flappybird.js"></script>
+    <script src="games/brickbreaker.js"></script>
+    <script src="games/snake.js"></script>
+</body>
+</html>
